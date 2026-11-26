@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل المصحف – El Mushaf</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0c">
+<script>
+(function () {
+  var IOS = "https://apps.apple.com/app/id6818293130";
+  var ANDROID = "https://play.google.com/store/apps/details?id=com.elmushaf.el_mushaf";
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  if (isIOS) location.replace(IOS);
+  else if (isAndroid) location.replace(ANDROID);
+  else location.replace("../");
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=../"></noscript>
+<style>
+  html, body { margin: 0; min-height: 100%; background: #0c0c0c; color: #d2ae64; }
+  body { display: grid; place-items: center; min-height: 100vh; font-family: system-ui, sans-serif; }
+  a { color: #d2ae64; }
+</style>
+</head>
+<body>
+  <p><a href="../">المصحف – El Mushaf</a></p>
+</body>
+</html>
