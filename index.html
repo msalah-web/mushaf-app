@@ -126,6 +126,10 @@
   .fatiha { color: var(--gold); font-size: 16.5px; font-weight: 500; }
 
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
+  .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-bottom: 12px; }
+  .foot-links a { color: var(--gold); text-decoration: none; font-size: 15px; }
+  .foot-links a:hover { color: var(--cream); text-decoration: underline; text-underline-offset: 4px; }
+  .foot-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 
   @media (max-width: 820px) {
     .features { grid-template-columns: 1fr 1fr; }
@@ -235,6 +239,13 @@
   </section>
 </main>
 
-<footer>المصحف · El Mushaf</footer>
+<footer>
+  <nav class="foot-links" aria-label="روابط الموقع">
+    <a href="privacy/#arabic">سياسة الخصوصية</a>
+    <a href="privacy/#sources-arabic">المصادر والحقوق</a>
+    <a href="support/">الدعم الفني</a>
+  </nav>
+  المصحف · El Mushaf
+</footer>
 </body>
 </html>
