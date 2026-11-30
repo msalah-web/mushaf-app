@@ -12,7 +12,7 @@
 <meta name="apple-itunes-app" content="app-id=6818293130">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Kufam:wght@400;500;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0c0c0c;
@@ -27,7 +27,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { background: var(--bg); }
   body {
-    font-family: "Kufam", system-ui, sans-serif;
+    font-family: "El Messiri", system-ui, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.7;
@@ -36,7 +36,7 @@
   }
   img { display: block; max-width: 100%; height: auto; }
   .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-  .display { font-family: "Reem Kufi", "Kufam", sans-serif; font-weight: 700; line-height: 1.35; }
+  .display { font-family: "El Messiri", sans-serif; font-weight: 700; line-height: 1.35; }
 
   /* Hero */
   .logo { width: 150px; margin: 28px auto 8px; }
@@ -140,26 +140,8 @@
   .cta .sub { color: var(--text); margin-top: 14px; }
 
   /* Dedication */
-  .dedication {
-    margin: 0 auto; max-width: 480px;
-    border: 1px solid var(--gold-soft); border-radius: 6px; padding: 5px;
-  }
-  .dedication-in {
-    border: 1px solid rgba(185, 154, 92, .55); border-radius: 3px;
-    background: #121212; padding: 36px 22px 30px; text-align: center;
-  }
-  .dedication .book { width: 48px; height: 32px; margin: 0 auto 10px; display: block; }
-  .dedication h2 { color: var(--gold); font-size: clamp(30px, 5vw, 38px); }
-  .dedication .gift { color: var(--text); margin-top: 6px; }
-  .dedication .name { color: var(--cream); font-size: 24px; font-weight: 700; margin-top: 10px; }
-  .diamond { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 16px auto; width: 190px; }
-  .diamond::before, .diamond::after { content: ""; flex: 1; height: 1px; background: rgba(210, 174, 100, .5); }
-  .diamond i { width: 9px; height: 9px; background: var(--gold); transform: rotate(45deg); }
-  .prayer { color: var(--cream); font-size: 16.5px; line-height: 2; }
-  .prayer2 { color: var(--muted); font-size: 15px; line-height: 1.9; margin-top: 12px; }
-  .sign { color: var(--gold); margin-top: 12px; }
-  .rule { width: 260px; max-width: 80%; height: 1px; background: rgba(210, 174, 100, .4); margin: 16px auto; }
-  .fatiha { color: var(--gold); font-size: 16.5px; font-weight: 500; }
+  .gift { margin: 40px auto 0; width: min(100%, 420px); border-radius: 6px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
   .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-bottom: 12px; }
@@ -183,12 +165,14 @@
     .stores img { height: 42px; }
     .stores { gap: 10px; }
     .stores a { padding: 9px 7px 7px; border-radius: 16px; }
+    .cta { padding-left: 12px; padding-right: 12px; }
     section { padding: 44px 0; }
   }
   @media (max-width: 360px) {
     .stores img { height: 36px; }
     .stores { gap: 8px; }
     .stores a { padding: 8px 6px 6px; border-radius: 14px; }
+    .cta { padding-left: 8px; padding-right: 8px; }
   }
 </style>
 </head>
@@ -257,7 +241,7 @@
       <figure><img src="assets/shot4.jpg" width="440" height="925" loading="lazy" alt="صفحة سورة الفاتحة في المصحف"><figcaption>القراءة</figcaption></figure>
       <figure><img src="assets/shot3.jpg" width="440" height="925" loading="lazy" alt="شاشة الاستماع إلى سورة الفاتحة"><figcaption>الاستماع</figcaption></figure>
       <figure><img src="assets/shot2.jpg" width="440" height="925" loading="lazy" alt="شاشة مواقيت الصلاة"><figcaption>مواقيت الصلاة</figcaption></figure>
-      <figure><img src="assets/shot1.jpg" width="440" height="925" loading="lazy" alt="بوصلة اتجاه القبلة"><figcaption>القبلة</figcaption></figure>
+      <figure><img src="assets/shot-qibla.jpg" width="440" height="925" loading="lazy" alt="شاشة اتجاه القبلة: سجادة الصلاة متجهة نحو الكعبة"><figcaption>القبلة</figcaption></figure>
     </div>
   </section>
 
@@ -275,18 +259,8 @@
   </section>
 
   <section class="wrap" aria-labelledby="g-title">
-    <div class="dedication"><div class="dedication-in">
-      <svg class="book" viewBox="0 0 48 32" aria-hidden="true"><path fill="#d2ae64" d="M2 3c7-1 14 0 21 3v25C16 28 9 27 2 28zM46 3c-7-1-14 0-21 3v25c7-3 14-4 21-3z"/><path stroke="#121212" stroke-width="2" d="M7 13h11M7 18h11M30 15h11"/></svg>
-      <h2 id="g-title" class="display">صدقة جارية</h2>
-      <p class="gift">أهدي ثواب هذا العمل إلى روح زوجتي</p>
-      <p class="name">شهيرة محمد الجويني</p>
-      <div class="diamond" aria-hidden="true"><i></i></div>
-      <p class="prayer">نسأل الله أن يغفر لها ويرحمها،<br>وأن يجعل هذا العمل في ميزان حسناتها،<br>وموتى المسلمين أجمعين.</p>
-      <p class="prayer2">اللهم اكتب الأجر لكل من قرأ،<br>وساهم في نشر هذا التطبيق.</p>
-      <p class="sign">محمد صلاح</p>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="fatiha">نسألكم قراءة الفاتحة لها ولأموات المسلمين</p>
-    </div></div>
+    <h2 id="g-title" class="visually-hidden">صدقة جارية</h2>
+    <img class="gift" src="assets/gift.jpg" width="999" height="1719" loading="lazy" alt="صدقة جارية: أهدي ثواب هذا العمل إلى روح زوجتي شهيرة محمد الجويني. نسأل الله أن يغفر لها ويرحمها، وأن يجعل هذا العمل في ميزان حسناتها، وموتى المسلمين أجمعين. اللهم اكتب الأجر لكل من قرأ، وساهم في نشر هذا التطبيق. محمد صلاح. نسألكم قراءة الفاتحة لها ولأموات المسلمين.">
   </section>
 </main>
 

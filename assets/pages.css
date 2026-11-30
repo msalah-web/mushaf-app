@@ -14,7 +14,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
-  font-family: "Kufam", system-ui, sans-serif;
+  font-family: "El Messiri", system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.9;
@@ -28,7 +28,7 @@ a { color: var(--gold); text-underline-offset: 4px; text-decoration-thickness: 1
 a:hover { color: var(--cream); }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
 .wrap { width: 100%; max-width: 900px; margin: 0 auto; padding: 0 16px; }
-.display { font-family: "Reem Kufi", "Kufam", sans-serif; font-weight: 700; line-height: 1.35; }
+.display { font-family: "El Messiri", sans-serif; font-weight: 700; line-height: 1.35; }
 html[lang="en"] .display { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 
 /* Language toggle: without JavaScript both languages simply show. */
@@ -80,13 +80,13 @@ html.lang-ar [data-lang="en"], html.lang-en [data-lang="ar"] { display: none !im
 /* Reading cards */
 .doc { padding: 18px 0 24px; font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif; }
 html[lang="en"] .doc { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.doc .btn { font-family: "Kufam", system-ui, sans-serif; }
+.doc .btn { font-family: "El Messiri", system-ui, sans-serif; }
 .doc > section {
   background: var(--card); border: 1px solid var(--line); border-radius: 22px;
   padding: 30px 28px 32px; margin-top: 22px; scroll-margin-top: 84px;
 }
 .doc h2 {
-  font-family: "Reem Kufi", "Kufam", sans-serif; font-weight: 700;
+  font-family: "El Messiri", sans-serif; font-weight: 700;
   font-size: clamp(24px, 4.4vw, 32px); color: var(--gold); line-height: 1.4;
   padding-bottom: 14px; margin-bottom: 8px; border-bottom: 1px solid var(--line);
 }
