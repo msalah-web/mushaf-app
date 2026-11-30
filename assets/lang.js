@@ -1,15 +1,15 @@
 /* Arabic / English toggle for the inner pages.
    Order: ?lang= in the link, then a #section of one language, then the
-   visitor's last choice, then the browser's language. */
+   visitor's choice in this visit; otherwise Arabic. */
 (function () {
   var root = document.documentElement;
   var KEY = "mushaf-lang";
 
   function stored() {
-    try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    try { return sessionStorage.getItem(KEY); } catch (e) { return null; }
   }
   function remember(lang) {
-    try { localStorage.setItem(KEY, lang); } catch (e) {}
+    try { sessionStorage.setItem(KEY, lang); } catch (e) {}
   }
   function langOfHash(hash) {
     if (!hash || hash.length < 2) return null;
@@ -33,7 +33,7 @@
   }
 
   var query = (location.search.match(/[?&]lang=(ar|en)/) || [])[1];
-  var browser = (navigator.language || "ar").toLowerCase().indexOf("ar") === 0 ? "ar" : "en";
+  var browser = "ar";
   var start = query || null;
   document.addEventListener("DOMContentLoaded", function () {
     var lang = apply(start || langOfHash(location.hash) || stored() || browser);
