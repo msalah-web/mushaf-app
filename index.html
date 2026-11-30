@@ -1,14 +1,32 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="lang-ar" data-title-ar="المصحف – El Mushaf" data-title-en="El Mushaf – The Holy Quran">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>المصحف – El Mushaf</title>
-<meta name="description" content="حمّل تطبيق المصحف – El Mushaf مجانًا على iPhone وiPad وAndroid: قراءة القرآن والاستماع والقبلة ومواقيت الصلاة.">
+<meta name="description" content="حمّل تطبيق المصحف – El Mushaf مجانًا وبدون إعلانات على iPhone وiPad وAndroid: قراءة القرآن والاستماع والتفسير والأذكار ومواقيت الصلاة والقبلة.">
 <meta name="theme-color" content="#0c0c0c">
 <meta property="og:title" content="المصحف – El Mushaf">
-<meta property="og:description" content="القرآن الكريم معك أينما كنت. حمّل التطبيق مجانًا من App Store وGoogle Play.">
-<meta property="og:image" content="https://mushaf.moosalah.com/assets/hero.jpg">
+<meta property="og:description" content="القرآن الكريم معك أينما كنت. مجاني بالكامل وبدون إعلانات، على App Store وGoogle Play.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mushaf.moosalah.com/">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="https://mushaf.moosalah.com/assets/themes.jpg">
+<meta property="og:image:width" content="1400">
+<meta property="og:image:height" content="945">
+<meta property="og:image:alt" content="الصفحة الرئيسية لتطبيق المصحف بألوانه التسعة">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mushaf.moosalah.com/">
+<script>
+/* Which phone is this: its own store comes first, a computer gets the QR. */
+(function () {
+  var ua = navigator.userAgent || "", c = document.documentElement.classList;
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) c.add("is-ios");
+  else if (/Android/i.test(ua)) c.add("is-android");
+  else c.add("is-desktop");
+})();
+</script>
+<script src="assets/lang.js"></script>
 <meta name="apple-itunes-app" content="app-id=6818293130">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,9 +157,57 @@
   .cta h2 { margin-top: 10px; }
   .cta .sub { color: var(--text); margin-top: 14px; }
 
+
+  /* Arabic or English */
+  html.lang-ar [data-lang="en"], html.lang-en [data-lang="ar"] { display: none !important; }
+  html.lang-en body { line-height: 1.6; }
+  html.lang-en .feature { text-align: left; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hero { position: relative; }
+  .lang-btn {
+    position: absolute; top: 18px; inset-inline-end: 16px;
+    font: 500 14px "El Messiri", system-ui, sans-serif; color: var(--gold);
+    background: transparent; border: 1.5px solid var(--gold); border-radius: 999px;
+    padding: 6px 14px; cursor: pointer;
+  }
+  .lang-btn:hover { background: var(--gold); color: #17130a; }
+  .lang-btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+
+  /* Space between the parts of the page */
+  main > section.wrap { padding-top: 56px; padding-bottom: 8px; }
+
+  /* The visitor's own store first, and lit */
+  .get { order: -2; }
+  .is-ios .store-ios, .is-android .store-android { order: -1; }
+  .is-ios .store-ios, .is-android .store-android {
+    border-color: var(--cream);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .6), 0 0 20px rgba(210, 174, 100, .35), inset 0 1px 0 rgba(243, 234, 214, .12);
+  }
+
+  /* QR, on a computer only */
+  .qr { display: none; align-items: center; justify-content: center; gap: 16px; margin-top: 26px; }
+  .is-desktop .qr { display: flex; }
+  .qr img { width: 112px; height: 112px; border-radius: 12px; border: 4px solid #fff; }
+  .qr p { color: var(--text); font-size: 15px; max-width: 200px; text-align: start; }
+
   /* Dedication */
-  .gift { margin: 40px auto 0; width: min(100%, 420px); border-radius: 6px; }
+  .gift { margin: 0 auto; width: min(100%, 420px); border-radius: 6px; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Follow */
+  .follow-title { color: var(--cream); font-size: 18px; font-weight: 700; }
+  .follow-title .handle { color: var(--gold); font-weight: 500; font-size: 15px; }
+  .follow { display: flex; justify-content: center; gap: 12px; margin: 0; }
+  .copied { color: var(--gold); font-size: 15px; margin: 6px 0 14px; min-height: 1.6em; }
+  .follow a, .follow button {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    border: 1.5px solid var(--gold); color: var(--gold);
+    background: transparent; cursor: pointer;
+    transition: transform .18s ease, color .18s ease, box-shadow .18s ease;
+  }
+  .follow a:hover, .follow button:hover { transform: translateY(-3px); color: var(--cream); box-shadow: 0 0 16px rgba(210, 174, 100, .35); }
+  .follow a:focus-visible, .follow button:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+  .follow svg { width: 20px; height: 20px; fill: currentColor; }
 
   footer { text-align: center; color: var(--muted); font-size: 13px; padding: 40px 0 48px; }
   .foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin-bottom: 12px; }
@@ -167,110 +233,171 @@
     .stores a { padding: 9px 7px 7px; border-radius: 16px; }
     .cta { padding-left: 12px; padding-right: 12px; }
     section { padding: 44px 0; }
+    main > section.wrap { padding-top: 44px; }
+    .lang-btn { top: 12px; }
   }
   @media (max-width: 360px) {
     .stores img { height: 36px; }
     .stores { gap: 8px; }
     .stores a { padding: 8px 6px 6px; border-radius: 14px; }
     .cta { padding-left: 8px; padding-right: 8px; }
+    .lang-btn { padding: 4px 10px; font-size: 13px; inset-inline-end: 10px; }
   }
 </style>
 </head>
 <body>
 <header class="hero wrap">
+  <button class="lang-btn" type="button" data-set-lang="en" data-lang="ar" lang="en">English</button>
+  <button class="lang-btn" type="button" data-set-lang="ar" data-lang="en" lang="ar">العربية</button>
   <img class="logo" src="assets/logo.jpg" width="300" height="140" alt="المصحف – El Mushaf">
   <img class="hero-img" src="assets/hero.jpg" width="1280" height="1210" alt="ثلاث شاشات من التطبيق: صفحة المصحف، والصفحة الرئيسية، وشاشة الاستماع">
-  <span class="badge">مجاني بالكامل</span>
-  <h1 class="display">القرآن الكريم <span>معك أينما كنت</span></h1>
-  <p class="lead">قراءة القرآن والاستماع والقبلة.<br>حمّل التطبيق مجانًا من متجر جهازك.</p>
+  <span class="badge" data-lang="ar">مجاني بالكامل · بدون إعلانات</span><span class="badge" data-lang="en" lang="en">Completely free · No ads</span>
+  <h1 class="display" data-lang="ar">القرآن الكريم <span>معك أينما كنت</span></h1>
+  <h1 class="display" data-lang="en" lang="en">The Holy Quran, <span>wherever you are</span></h1>
+  <p class="lead" data-lang="ar">قراءة واستماع وتفسير، وأذكار ومواقيت الصلاة والقبلة.<br>حمّل التطبيق مجانًا من متجر جهازك.</p>
+  <p class="lead" data-lang="en" lang="en">Read, listen and understand, with adhkar, prayer times and the Qibla.<br>Download the app free from your device’s store.</p>
   <div class="stores">
-    <span class="get" aria-hidden="true"><span>حمّل من هنا</span></span>
-    <a href="https://apps.apple.com/app/id6818293130" aria-label="حمّل التطبيق من App Store لأجهزة iPhone وiPad"><svg class="os apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><img src="assets/appstore.jpg" width="385" height="130" alt=""></a>
-    <a href="https://play.google.com/store/apps/details?id=com.elmushaf.el_mushaf" aria-label="حمّل التطبيق من Google Play لأجهزة Android"><svg class="os android" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0z"/><path d="M6.6 9.6 4.8 6.6M17.4 9.6l1.8-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/><circle cx="8.3" cy="14.2" r="1.1" fill="#0c0c0c"/><circle cx="15.7" cy="14.2" r="1.1" fill="#0c0c0c"/></svg><img src="assets/play.jpg" width="445" height="130" alt=""></a>
+    <span class="get" aria-hidden="true"><span data-lang="ar">حمّل من هنا</span><span data-lang="en" lang="en">Download here</span></span>
+    <a class="store-ios" href="https://apps.apple.com/app/id6818293130"><svg class="os apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><img src="assets/appstore.jpg" width="385" height="130" alt=""><span class="vh" data-lang="ar">حمّل التطبيق من App Store لأجهزة iPhone وiPad</span><span class="vh" data-lang="en" lang="en">Download on the App Store for iPhone and iPad</span></a>
+    <a class="store-android" href="https://play.google.com/store/apps/details?id=com.elmushaf.el_mushaf"><svg class="os android" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0z"/><path d="M6.6 9.6 4.8 6.6M17.4 9.6l1.8-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/><circle cx="8.3" cy="14.2" r="1.1" fill="#0c0c0c"/><circle cx="15.7" cy="14.2" r="1.1" fill="#0c0c0c"/></svg><img src="assets/play.jpg" width="445" height="130" alt=""><span class="vh" data-lang="ar">حمّل التطبيق من Google Play لأجهزة Android</span><span class="vh" data-lang="en" lang="en">Get it on Google Play for Android</span></a>
   </div>
 </header>
 
 <main>
   <section class="wrap" aria-labelledby="f-title">
-    <h2 id="f-title" class="display">كل ما تحتاجه في مكان واحد</h2>
-    <p class="sub">مصمم بعناية ليكون رفيقك اليومي مع كتاب الله</p>
+    <h2 id="f-title" class="display"><span data-lang="ar">كل ما تحتاجه في مكان واحد</span><span data-lang="en" lang="en">Everything you need in one place</span></h2>
+    <p class="sub" data-lang="ar">مصمم بعناية ليكون رفيقك اليومي مع كتاب الله</p><p class="sub" data-lang="en" lang="en">Carefully made to be your daily companion with the Book of Allah</p>
     <div class="features">
       <article class="feature">
         <div class="hex" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg></div>
-        <h3>قراءة القرآن</h3>
-        <p>صفحات المصحف بخط واضح وتصميم مريح للعين، مع علامة تحفظ مكان وقوفك.</p>
+        <h3 data-lang="ar">قراءة القرآن</h3><h3 data-lang="en" lang="en">Read the Quran</h3>
+        <p data-lang="ar">صفحات المصحف بخط واضح وتصميم مريح للعين، مع علامة تحفظ مكان وقوفك.</p><p data-lang="en" lang="en">Clear Mushaf pages that are easy on the eyes, with a bookmark that keeps your place.</p>
       </article>
       <article class="feature">
         <div class="hex" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></div>
-        <h3>الاستماع للقرآن</h3>
-        <p>تلاوات بأصوات نخبة من القرّاء، مع التحميل للاستماع بدون إنترنت.</p>
-      </article>
-      <article class="feature">
-        <div class="hex" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></div>
-        <h3>اتجاه القبلة</h3>
-        <p>بوصلة دقيقة تدلّك على القبلة من أي مكان في العالم.</p>
-      </article>
-      <article class="feature">
-        <div class="hex" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-        <h3>مواقيت الصلاة</h3>
-        <p>مواقيت مدينتك مع تنبيه أو أذان قبل كل صلاة، وأقرب المساجد إليك.</p>
+        <h3 data-lang="ar">الاستماع للقرآن</h3><h3 data-lang="en" lang="en">Listen to the Quran</h3>
+        <p data-lang="ar">تلاوات بأصوات نخبة من القرّاء، مع التحميل للاستماع بدون إنترنت.</p><p data-lang="en" lang="en">Recitations by renowned reciters, downloadable to listen offline.</p>
       </article>
       <article class="feature">
         <div class="hex" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg></div>
-        <h3>الاستماع للتفسير</h3>
-        <p>افهم معاني الآيات وأنت تستمع للتفسير في أي وقت.</p>
+        <h3 data-lang="ar">الاستماع للتفسير</h3><h3 data-lang="en" lang="en">Listen to the Tafsir</h3>
+        <p data-lang="ar">افهم معاني الآيات وأنت تستمع للتفسير في أي وقت.</p><p data-lang="en" lang="en">Understand the meanings of the ayat by listening to the tafsir anytime.</p>
       </article>
       <article class="feature">
         <div class="hex" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <h3>الختمة والحفظ</h3>
-        <p>تابع وردك اليومي حتى تختم، وراجع حفظك خطوة بخطوة.</p>
+        <h3 data-lang="ar">الختمة والحفظ</h3><h3 data-lang="en" lang="en">Khatma and memorizing</h3>
+        <p data-lang="ar">تابع وردك اليومي حتى تختم، وراجع حفظك خطوة بخطوة.</p><p data-lang="en" lang="en">Keep up your daily portion until you finish, and review your memorizing step by step.</p>
+      </article>
+      <article class="feature">
+        <div class="hex" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg></div>
+        <h3 data-lang="ar">الأذكار والأدعية</h3><h3 data-lang="en" lang="en">Adhkar and duas</h3>
+        <p data-lang="ar">أذكار الصباح والمساء وأدعية كل يوم، مع تذكير في وقتها.</p><p data-lang="en" lang="en">Morning and evening adhkar and daily duas, with a reminder at their time.</p>
+      </article>
+      <article class="feature">
+        <div class="hex" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3 data-lang="ar">الرقية الشرعية</h3><h3 data-lang="en" lang="en">Ruqyah</h3>
+        <p data-lang="ar">آيات الرقية وأدعيتها من القرآن والسنة، في مكان واحد.</p><p data-lang="en" lang="en">The ayat and duas of ruqyah from the Quran and Sunnah, in one place.</p>
+      </article>
+      <article class="feature">
+        <div class="hex" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="10" r="2"/><circle cx="16" cy="17" r="2"/><circle cx="8" cy="17" r="2"/><circle cx="6" cy="10" r="2"/><path d="M12 19v3"/></svg></div>
+        <h3 data-lang="ar">التسبيح</h3><h3 data-lang="en" lang="en">Tasbeeh</h3>
+        <p data-lang="ar">سبحة إلكترونية تعدّ تسبيحك وتحفظ عددك.</p><p data-lang="en" lang="en">A digital tasbeeh that counts your dhikr and keeps your count.</p>
+      </article>
+      <article class="feature">
+        <div class="hex" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3 data-lang="ar">مواقيت الصلاة</h3><h3 data-lang="en" lang="en">Prayer times</h3>
+        <p data-lang="ar">مواقيت مدينتك مع تنبيه أو أذان قبل كل صلاة، وأقرب المساجد إليك.</p><p data-lang="en" lang="en">Your city’s prayer times with an alert or adhan before each prayer, and the nearest mosques.</p>
+      </article>
+      <article class="feature">
+        <div class="hex" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></div>
+        <h3 data-lang="ar">اتجاه القبلة</h3><h3 data-lang="en" lang="en">Qibla direction</h3>
+        <p data-lang="ar">بوصلة دقيقة تدلّك على القبلة من أي مكان في العالم.</p><p data-lang="en" lang="en">An accurate compass that points to the Qibla from anywhere in the world.</p>
       </article>
     </div>
   </section>
 
   <section class="wrap" aria-labelledby="c-title">
-    <h2 id="c-title" class="display">اختر لونك المفضل</h2>
-    <p class="sub">تسعة ألوان للتطبيق، اختر منها اللون الذي يريح عينك</p>
+    <h2 id="c-title" class="display"><span data-lang="ar">اختر لونك المفضل</span><span data-lang="en" lang="en">Pick your favourite colour</span></h2>
+    <p class="sub" data-lang="ar">تسعة ألوان للتطبيق، اختر منها اللون الذي يريح عينك</p><p class="sub" data-lang="en" lang="en">Nine colours for the app: choose the one that rests your eyes</p>
     <img class="colors-img" src="assets/themes.jpg" width="1400" height="945" loading="lazy" alt="الصفحة الرئيسية للتطبيق بألوانه التسعة، من الأسود والذهبي إلى الكريمي والأزرق والبني والعنابي والأخضر">
   </section>
 
   <section class="wrap" aria-labelledby="s-title">
-    <h2 id="s-title" class="display">نظرة من داخل التطبيق</h2>
+    <h2 id="s-title" class="display"><span data-lang="ar">نظرة من داخل التطبيق</span><span data-lang="en" lang="en">A look inside the app</span></h2>
     <div class="shots">
-      <figure><img src="assets/shot5.jpg" width="440" height="925" loading="lazy" alt="الصفحة الرئيسية للتطبيق"><figcaption>الرئيسية</figcaption></figure>
-      <figure><img src="assets/shot4.jpg" width="440" height="925" loading="lazy" alt="صفحة سورة الفاتحة في المصحف"><figcaption>القراءة</figcaption></figure>
-      <figure><img src="assets/shot3.jpg" width="440" height="925" loading="lazy" alt="شاشة الاستماع إلى سورة الفاتحة"><figcaption>الاستماع</figcaption></figure>
-      <figure><img src="assets/shot2.jpg" width="440" height="925" loading="lazy" alt="شاشة مواقيت الصلاة"><figcaption>مواقيت الصلاة</figcaption></figure>
-      <figure><img src="assets/shot-qibla.jpg" width="440" height="925" loading="lazy" alt="شاشة اتجاه القبلة: سجادة الصلاة متجهة نحو الكعبة"><figcaption>القبلة</figcaption></figure>
+      <figure><img src="assets/shot5.jpg" width="440" height="925" loading="lazy" alt="الصفحة الرئيسية للتطبيق"><figcaption><span data-lang="ar">الرئيسية</span><span data-lang="en" lang="en">Home</span></figcaption></figure>
+      <figure><img src="assets/shot4.jpg" width="440" height="925" loading="lazy" alt="صفحة سورة الفاتحة في المصحف"><figcaption><span data-lang="ar">القراءة</span><span data-lang="en" lang="en">Reading</span></figcaption></figure>
+      <figure><img src="assets/shot3.jpg" width="440" height="925" loading="lazy" alt="شاشة الاستماع إلى سورة الفاتحة"><figcaption><span data-lang="ar">الاستماع</span><span data-lang="en" lang="en">Listening</span></figcaption></figure>
+      <figure><img src="assets/shot2.jpg" width="440" height="925" loading="lazy" alt="شاشة مواقيت الصلاة"><figcaption><span data-lang="ar">مواقيت الصلاة</span><span data-lang="en" lang="en">Prayer times</span></figcaption></figure>
+      <figure><img src="assets/shot-qibla.jpg" width="440" height="925" loading="lazy" alt="شاشة اتجاه القبلة: سجادة الصلاة متجهة نحو الكعبة"><figcaption><span data-lang="ar">القبلة</span><span data-lang="en" lang="en">Qibla</span></figcaption></figure>
     </div>
   </section>
 
   <section class="wrap" aria-labelledby="d-title">
     <div class="cta">
-      <p class="ayah">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
-      <h2 id="d-title" class="display">حمّل التطبيق مجانًا من متجر جهازك</h2>
-      <p class="sub">مجاني بالكامل · قراءة واستماع وقبلة ومواقيت</p>
+      <p class="ayah" lang="ar">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
+      <h2 id="d-title" class="display"><span data-lang="ar">حمّل التطبيق مجانًا من متجر جهازك</span><span data-lang="en" lang="en">Download the app free from your store</span></h2>
+      <p class="sub" data-lang="ar">مجاني بالكامل · بدون إعلانات · قراءة واستماع وأذكار ومواقيت</p><p class="sub" data-lang="en" lang="en">Completely free · No ads · Reading, listening, adhkar and prayer times</p>
       <div class="stores">
-        <span class="get" aria-hidden="true"><span>حمّل من هنا</span></span>
-    <a href="https://apps.apple.com/app/id6818293130" aria-label="حمّل التطبيق من App Store لأجهزة iPhone وiPad"><svg class="os apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><img src="assets/appstore.jpg" width="385" height="130" loading="lazy" alt=""></a>
-    <a href="https://play.google.com/store/apps/details?id=com.elmushaf.el_mushaf" aria-label="حمّل التطبيق من Google Play لأجهزة Android"><svg class="os android" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0z"/><path d="M6.6 9.6 4.8 6.6M17.4 9.6l1.8-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/><circle cx="8.3" cy="14.2" r="1.1" fill="#0c0c0c"/><circle cx="15.7" cy="14.2" r="1.1" fill="#0c0c0c"/></svg><img src="assets/play.jpg" width="445" height="130" loading="lazy" alt=""></a>
+    <span class="get" aria-hidden="true"><span data-lang="ar">حمّل من هنا</span><span data-lang="en" lang="en">Download here</span></span>
+    <a class="store-ios" href="https://apps.apple.com/app/id6818293130"><svg class="os apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><img src="assets/appstore.jpg" width="385" height="130" loading="lazy" alt=""><span class="vh" data-lang="ar">حمّل التطبيق من App Store لأجهزة iPhone وiPad</span><span class="vh" data-lang="en" lang="en">Download on the App Store for iPhone and iPad</span></a>
+    <a class="store-android" href="https://play.google.com/store/apps/details?id=com.elmushaf.el_mushaf"><svg class="os android" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0z"/><path d="M6.6 9.6 4.8 6.6M17.4 9.6l1.8-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/><circle cx="8.3" cy="14.2" r="1.1" fill="#0c0c0c"/><circle cx="15.7" cy="14.2" r="1.1" fill="#0c0c0c"/></svg><img src="assets/play.jpg" width="445" height="130" loading="lazy" alt=""><span class="vh" data-lang="ar">حمّل التطبيق من Google Play لأجهزة Android</span><span class="vh" data-lang="en" lang="en">Get it on Google Play for Android</span></a>
   </div>
+      <div class="qr">
+        <img src="assets/qr-download.svg" width="112" height="112" alt="">
+        <p data-lang="ar">على الكمبيوتر؟ صوّر الكود بكاميرا موبايلك لتحميل التطبيق.</p><p data-lang="en" lang="en">On a computer? Scan the code with your phone’s camera to get the app.</p>
+      </div>
     </div>
   </section>
 
   <section class="wrap" aria-labelledby="g-title">
-    <h2 id="g-title" class="visually-hidden">صدقة جارية</h2>
+    <h2 id="g-title" class="vh"><span data-lang="ar">صدقة جارية</span><span data-lang="en" lang="en">Sadaqah jariyah</span></h2>
     <img class="gift" src="assets/gift.jpg" width="999" height="1719" loading="lazy" alt="صدقة جارية: أهدي ثواب هذا العمل إلى روح زوجتي شهيرة محمد الجويني. نسأل الله أن يغفر لها ويرحمها، وأن يجعل هذا العمل في ميزان حسناتها، وموتى المسلمين أجمعين. اللهم اكتب الأجر لكل من قرأ، وساهم في نشر هذا التطبيق. محمد صلاح. نسألكم قراءة الفاتحة لها ولأموات المسلمين.">
   </section>
+
 </main>
 
 <footer>
-  <nav class="foot-links" aria-label="روابط الموقع">
+  <div class="follow">
+    <a href="https://www.facebook.com/elmushaf.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span class="vh" data-lang="ar">المصحف على فيسبوك</span><span class="vh" data-lang="en" lang="en">El Mushaf on Facebook</span></a>
+    <a href="https://www.tiktok.com/@elmushaf.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span class="vh" data-lang="ar">المصحف على تيك توك</span><span class="vh" data-lang="en" lang="en">El Mushaf on TikTok</span></a>
+    <a href="https://www.instagram.com/elmushaf.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span class="vh" data-lang="ar">المصحف على إنستجرام</span><span class="vh" data-lang="en" lang="en">El Mushaf on Instagram</span></a>
+    <a href="https://www.threads.net/@elmushaf.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg><span class="vh" data-lang="ar">المصحف على ثريدز</span><span class="vh" data-lang="en" lang="en">El Mushaf on Threads</span></a>
+    <button type="button" data-share><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4M12 2v13"/></svg><span class="vh" data-lang="ar">شارك التطبيق</span><span class="vh" data-lang="en" lang="en">Share the app</span></button>
+  </div>
+  <p class="copied" role="status" aria-live="polite"></p>
+  <nav class="foot-links" data-lang="ar" aria-label="روابط الموقع">
     <a href="privacy/#arabic">سياسة الخصوصية</a>
     <a href="privacy/#sources-arabic">المصادر والحقوق</a>
     <a href="support/">الدعم الفني</a>
   </nav>
+  <nav class="foot-links" data-lang="en" lang="en" aria-label="Site links">
+    <a href="privacy/#english">Privacy Policy</a>
+    <a href="privacy/#sources">Sources &amp; Copyright</a>
+    <a href="support/">Support</a>
+  </nav>
   المصحف · El Mushaf
 </footer>
+<script>
+(function () {
+  var url = "https://mushaf.moosalah.com/";
+  var text = { ar: "تطبيق المصحف – El Mushaf: القرآن الكريم معك أينما كنت، مجاني وبدون إعلانات. حمّله من هنا:", en: "El Mushaf: the Holy Quran wherever you are, free and without ads. Get it here:" };
+  function lang() { return document.documentElement.lang === "en" ? "en" : "ar"; }
+  var status = document.querySelector(".copied"), timer;
+  function say(ar, en) {
+    status.textContent = lang() === "en" ? en : ar;
+    clearTimeout(timer); timer = setTimeout(function () { status.textContent = ""; }, 3000);
+  }
+  document.querySelector("[data-share]").addEventListener("click", function () {
+    if (navigator.share) {
+      navigator.share({ title: "El Mushaf", text: text[lang()], url: url }).catch(function () {});
+      return;
+    }
+    function done() { say("تم نسخ رابط الموقع، الصقه لمن تحب", "Link copied: paste it to anyone you like"); }
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { say(url, url); });
+    else say(url, url);
+  });
+})();
+</script>
 </body>
 </html>
