@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="lang-ar" data-title-ar="الصفحة غير موجودة – المصحف" data-title-en="Page not found – El Mushaf">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<title>الصفحة غير موجودة – المصحف</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c0c0c">
+<script>
+(function () {
+  var ua = navigator.userAgent || "", c = document.documentElement.classList;
+  if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) c.add("is-ios");
+  else if (/Android/i.test(ua)) c.add("is-android");
+})();
+</script>
+<script src="/assets/lang.js?v=2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0c0c; --card: #141414; --line: #262522; --gold: #d2ae64;
+    --cream: #f3ead6; --text: #d9d4c9; --muted: #9a958b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); }
+  body {
+    font-family: "El Messiri", system-ui, sans-serif; background: var(--bg); color: var(--text);
+    line-height: 1.7; -webkit-font-smoothing: antialiased; min-height: 100vh;
+    display: grid; place-items: center; text-align: center; padding: 32px 16px;
+  }
+  html.lang-ar [data-lang="en"], html.lang-en [data-lang="ar"] { display: none !important; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  img { display: block; max-width: 100%; height: auto; }
+  picture { display: contents; }
+  main { width: 100%; max-width: 620px; }
+  .logo { width: 150px; margin: 0 auto 18px; }
+  .code { font-size: clamp(56px, 16vw, 96px); font-weight: 700; color: var(--gold); line-height: 1; }
+  h1 { font-size: clamp(24px, 5vw, 34px); color: var(--cream); margin-top: 14px; }
+  p.lead { margin-top: 10px; font-size: 17px; }
+  .home {
+    display: inline-block; margin-top: 26px; padding: 11px 26px; border-radius: 999px;
+    background: var(--gold); color: #0c0c0c; font-weight: 700; text-decoration: none;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .home:hover { transform: translateY(-3px); box-shadow: 0 0 18px rgba(210, 174, 100, .35); }
+  .home:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+  .lang-btn {
+    position: absolute; top: 18px; inset-inline-end: 16px;
+    font: 500 14px "El Messiri", system-ui, sans-serif; color: var(--gold);
+    background: transparent; border: 1.5px solid var(--gold); border-radius: 999px;
+    padding: 6px 14px; cursor: pointer;
+  }
+  .lang-btn:hover { background: var(--gold); color: #17130a; }
+  .lang-btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+  .stores { display: flex; justify-content: center; align-items: flex-end; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+  /* Each store a raised button in the gold frame of «حمّل من هنا». */
+  .stores a {
+    display: block; padding: 10px 9px 9px;
+    border: 1.5px solid var(--gold); border-radius: 18px;
+    background: linear-gradient(180deg, #1f1c15 0%, #121110 100%);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(243, 234, 214, .08);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .stores a:hover {
+    transform: translateY(-5px) scale(1.04);
+    border-color: var(--cream);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .6), 0 0 22px rgba(210, 174, 100, .35), inset 0 1px 0 rgba(243, 234, 214, .12);
+  }
+  .stores a:active { transform: translateY(-1px) scale(.97); transition-duration: .08s; }
+  .stores img { height: 52px; width: auto; border-radius: 9px; }
+  .stores a:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    .stores a, .stores a:hover, .stores a:active { transition: none; transform: none; }
+  }
+
+  .stores a { text-decoration: none; text-align: center; }
+  .stores { position: relative; }
+  /* Centred above the two buttons, in the middle between them. */
+  .get { flex: 0 0 100%; display: flex; justify-content: center; margin-bottom: 2px; }
+  .get span {
+    white-space: nowrap; line-height: 1;
+    padding: 7px 18px; border: 1.5px solid var(--gold); border-radius: 999px;
+    color: var(--gold); font-size: 14px; font-weight: 700;
+  }
+  .os { display: block; width: 24px; height: 24px; margin: 0 auto 10px; }
+  .os.apple { fill: var(--cream); }
+  .os.android { fill: #3ddc84; color: #3ddc84; }
+  .get { order: -2; }
+  .is-ios .store-ios, .is-android .store-android { order: -1; }
+  @media (max-width: 560px) {
+    .stores img { height: 42px; }
+    .stores { gap: 10px; }
+    .stores a { padding: 9px 7px 7px; border-radius: 16px; }
+  }
+  @media (max-width: 360px) {
+    .stores img { height: 36px; }
+    .stores { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<button class="lang-btn" type="button" data-set-lang="en" data-lang="ar" lang="en">English</button>
+<button class="lang-btn" type="button" data-set-lang="ar" data-lang="en" lang="ar">العربية</button>
+<main>
+  <picture><source srcset="/assets/logo.webp" type="image/webp"><img class="logo" src="/assets/logo.jpg" width="300" height="140" alt="المصحف – El Mushaf"></picture>
+  <p class="code" aria-hidden="true">404</p>
+  <h1><span data-lang="ar">الصفحة غير موجودة</span><span data-lang="en" lang="en">Page not found</span></h1>
+  <p class="lead" data-lang="ar">ربما تغيّر الرابط أو كُتب بشكل غير صحيح. يمكنك العودة إلى الرئيسية أو تحميل التطبيق مجانًا.</p>
+  <p class="lead" data-lang="en" lang="en">The link may have changed or been mistyped. Go back home or get the app for free.</p>
+  <a class="home" href="/"><span data-lang="ar">العودة إلى الرئيسية</span><span data-lang="en" lang="en">Back to home</span></a>
+  <div class="stores">
+    <span class="get" aria-hidden="true"><span data-lang="ar">حمّل من هنا</span><span data-lang="en" lang="en">Download here</span></span>
+    <a class="store-ios" href="https://apps.apple.com/app/id6818293130"><svg class="os apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><picture><source srcset="/assets/appstore.webp" type="image/webp"><img src="/assets/appstore.jpg" width="385" height="130" alt=""></picture><span class="vh" data-lang="ar">حمّل التطبيق من App Store لأجهزة iPhone وiPad</span><span class="vh" data-lang="en" lang="en">Download on the App Store for iPhone and iPad</span></a>
+    <a class="store-android" href="https://play.google.com/store/apps/details?id=com.elmushaf.el_mushaf"><svg class="os android" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0z"/><path d="M6.6 9.6 4.8 6.6M17.4 9.6l1.8-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none"/><circle cx="8.3" cy="14.2" r="1.1" fill="#0c0c0c"/><circle cx="15.7" cy="14.2" r="1.1" fill="#0c0c0c"/></svg><picture><source srcset="/assets/play.webp" type="image/webp"><img src="/assets/play.jpg" width="445" height="130" alt=""></picture><span class="vh" data-lang="ar">حمّل التطبيق من Google Play لأجهزة Android</span><span class="vh" data-lang="en" lang="en">Get it on Google Play for Android</span></a>
+  </div>
+</main>
+</body>
+</html>
